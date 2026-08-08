@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
+/* next-themes toggles a `.dark` class on <html>; make Tailwind's dark: variant
+   respond to that class instead of the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ee; /* soft paper, cooler than cream */
+  --foreground: #17181a; /* neutral ink */
+  --muted: #77787a; /* neutral gray */
+  --subtle: #edeae2; /* recessed panel */
+  --border: #dcd8ce; /* hairline */
+  --card: #fdfcf9; /* lifted off the page */
+  --accent: #d64f24; /* burnt orange-red */
+  --accent-foreground: #ffffff;
+}
+
+.dark {
+  --background: #121417; /* cool near-black */
+  --foreground: #eceae4;
+  --muted: #8b8d90;
+  --subtle: #1a1d21;
+  --border: #2a2e33;
+  --card: #171a1e;
+  --accent: #ef6b3c; /* warmer orange for dark surfaces */
+  --accent-foreground: #0d1013;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+/* Long slugs, URLs, and compound words shouldn't be able to widen a container. */
+h1,
+h2,
+h3,
+p,
+li {
+  overflow-wrap: break-word;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
