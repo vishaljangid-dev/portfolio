@@ -15,15 +15,21 @@ export function Reveal({
 }) {
   const reduce = useReducedMotion();
 
-  if (reduce) return <div className={className}>{children}</div>;
-
+  // Always render the same element. The server can't know the visitor's motion
+  // preference, so it sends the hidden `initial` state; if the client swapped in
+  // a plain <div> instead, React would keep that server style and the block
+  // would stay invisible. Reduced motion just makes the reveal instant.
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      transition={
+        reduce
+          ? { duration: 0 }
+          : { duration: 0.5, delay, ease: "easeOut" }
+      }
     >
       {children}
     </motion.div>

@@ -18,7 +18,6 @@ export const labProjects: LabProject[] = [
     description:
       "Real-time platform on Socket.io, deployed end to end on AWS — Elastic IP, Nginx reverse proxy, PM2, Certbot SSL.",
     status: "Active",
-    href: "#",
   },
   {
     title: "UIT Hub",
@@ -26,7 +25,6 @@ export const labProjects: LabProject[] = [
     description:
       "Portal surfacing live Salesforce data, with the entire OAuth exchange routed server-side to keep tokens off the client.",
     status: "Completed",
-    href: "#",
   },
   {
     title: "AI CRM Insights",
@@ -34,7 +32,6 @@ export const labProjects: LabProject[] = [
     description:
       "Prototype pairing FastAPI, an LLM analysis layer, and Supabase over Salesforce data — grounded in retrieved records so answers stay checkable.",
     status: "Active",
-    href: "#",
   },
   {
     title: "JWT Key Autopsy",

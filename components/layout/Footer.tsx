@@ -1,36 +1,40 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-
-const columns = [
-  {
-    heading: "Work",
-    links: [
-      { label: "LakePharma DPM", href: "/work/lakepharma-dpm" },
-      { label: "Red Bull — WingTips", href: "/work/redbull-wingtips" },
-      { label: "AI Assistant", href: "/work/ai-conversational-assistant" },
-      { label: "All work", href: "/work" },
-    ],
-  },
-  {
-    heading: "Writing",
-    links: [
-      { label: "Architecture", href: "/writing" },
-      { label: "Debugging", href: "/writing" },
-      { label: "Systems", href: "/writing" },
-      { label: "All writing", href: "/writing" },
-    ],
-  },
-  {
-    heading: "More",
-    links: [
-      { label: "Lab", href: "/lab" },
-      { label: "Life", href: "/life" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-];
+import { getRecentPosts } from "@/lib/content";
 
 export function Footer() {
+  const columns = [
+    {
+      heading: "Work",
+      links: [
+        { label: "LakePharma DPM", href: "/work/lakepharma-dpm" },
+        { label: "Red Bull — WingTips", href: "/work/redbull-wingtips" },
+        { label: "AI Assistant", href: "/work/ai-conversational-assistant" },
+        { label: "All work", href: "/work" },
+      ],
+    },
+    {
+      heading: "Writing",
+      // Real posts, newest first — the archive's category filter isn't
+      // linkable, so topic links here would all land on the same page.
+      links: [
+        ...getRecentPosts(3).map((p) => ({
+          label: p.title,
+          href: `/writing/${p.slug}`,
+        })),
+        { label: "All writing", href: "/writing" },
+      ],
+    },
+    {
+      heading: "More",
+      links: [
+        { label: "Lab", href: "/lab" },
+        { label: "Life", href: "/life" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-border">
       <div className="mx-auto grid max-w-[88rem] gap-10 px-5 md:px-10 lg:px-14 xl:px-20 py-14 sm:grid-cols-2 md:grid-cols-4">
